@@ -3,8 +3,20 @@ package frc.robot.subsystems;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.SparkFlexConfig;
+import com.revrobotics.spark.SparkBase;
 import com.revrobotics.spark.SparkClosedLoopController; 
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import edu.wpi.first.units.measure.Distance; 
+import edu.wpi.first.units.measure.Angle; 
+import static edu.wpi.first.units.Units.Meters; 
+import static edu.wpi.first.units.Units.Rotations;
+
+import javax.sound.sampled.Control;
+
+import com.revrobotics.ResetMode;
+import com.revrobotics.PersistMode;
+
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ArmConstants;
@@ -14,7 +26,7 @@ public class Arm extends SubsystemBase {
     private final SparkClosedLoopController ArmController; 
 
 
-    private Distance targetHeight;
+    private Distance targetAngle;
 
     public Arm() {
         m_arm = new SparkFlex(
@@ -29,11 +41,11 @@ public class Arm extends SubsystemBase {
             .feedForward
                 .svag(ArmConstants.kS, ArmConstants.kV, ArmConstants.kA, ArmConstants.kG);
         ArmConfig
-            .smatrtCurrentLimit(stallLimit:80)
+            .smartCurrentLimit(80)
             .idleMode(IdleMode.kBrake);
         
         m_arm.configure(
-            protConfig,
+            ArmConfig,
             ResetMode.kResetSafeParameters,
             PersistMode.kPersistParameters
         );
@@ -41,42 +53,41 @@ public class Arm extends SubsystemBase {
 
     }
 
-   @Overide 
-   public void periotic() {
+   @Override 
+   public void periodic() {
 
 
         Angle setPosition = 
             Rotations.of(
-                targetHeight.in(meters)
-                *ArmConstants.MOTOR_ROTATIONS_PER_METER
+                targetAngle.in(Meters)
             );
         
         ArmController.setSetpoint(
             setPosition.in(Rotations),
-            ControlType.kPosition
+            SparkBase.ControlType.kPosition
         );
 
 
 
-        SmarDashboard.putNumber(
-            key."Arm/targetPosition",
+        SmartDashboard.putNumber(
+            "Arm/targetPosition",
             setPosition.in(Rotations)
         );
 
         SmartDashboard.putNumber(
-            key:"Arm/velocity",
+            "Arm/velocity",
             m_arm.getEncoder().getVelocity()
         );
 
         SmartDashboard.putNumber(
-            key:"Arm/position"
+            "Arm/position",
             m_arm.getEncoder().getPosition()
         );
    }
 
 
-   public void setTargetHeight(double height) {
-        targetHeight = Meters.of(height);
+   public void setTargetAngle(double height) {
+        targetAngle = Meters.of(height);
    }
 
 }
