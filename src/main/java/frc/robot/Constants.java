@@ -29,7 +29,7 @@ public final class Constants {
     public static final double kS = 0;
     public static final double kV = 0;
     public static final double kA = 0;
-    public static final double kg = 0;
+    public static final double kG = 0;
 
   }
 

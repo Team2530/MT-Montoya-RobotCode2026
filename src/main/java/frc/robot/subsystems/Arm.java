@@ -28,7 +28,55 @@ public class Arm extends SubsystemBase {
                 .pid(ArmConstants.kP, ArmConstants.kI, ArmConstants.kD)
             .feedForward
                 .svag(ArmConstants.kS, ArmConstants.kV, ArmConstants.kA, ArmConstants.kG);
+        ArmConfig
+            .smatrtCurrentLimit(stallLimit:80)
+            .idleMode(IdleMode.kBrake);
+        
+        m_arm.configure(
+            protConfig,
+            ResetMode.kResetSafeParameters,
+            PersistMode.kPersistParameters
+        );
+
+
     }
 
-   
+   @Overide 
+   public void periotic() {
+
+
+        Angle setPosition = 
+            Rotations.of(
+                targetHeight.in(meters)
+                *ArmConstants.MOTOR_ROTATIONS_PER_METER
+            );
+        
+        ArmController.setSetpoint(
+            setPosition.in(Rotations),
+            ControlType.kPosition
+        );
+
+
+
+        SmarDashboard.putNumber(
+            key."Arm/targetPosition",
+            setPosition.in(Rotations)
+        );
+
+        SmartDashboard.putNumber(
+            key:"Arm/velocity",
+            m_arm.getEncoder().getVelocity()
+        );
+
+        SmartDashboard.putNumber(
+            key:"Arm/position"
+            m_arm.getEncoder().getPosition()
+        );
+   }
+
+
+   public void setTargetHeight(double height) {
+        targetHeight = Meters.of(height);
+   }
+
 }
