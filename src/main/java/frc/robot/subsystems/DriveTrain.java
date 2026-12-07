@@ -28,7 +28,7 @@ public class DriveTrain extends SubsystemBase {
   public final MotorController leftMotors = frontLeftMotor;
 
   // Create a Diffential Drive Object
-  public final DifferentialDrive driveOutputs = new DifferentialDrive(rightMotors, leftMotors);
+  public final DifferentialDrive driveOutputs = new DifferentialDrive(leftMotors, rightMotors);
 
   /** Creates a new DriveTrain. */
   public DriveTrain() {
@@ -38,7 +38,9 @@ public class DriveTrain extends SubsystemBase {
 
     // Invert the left side motors as they will be backwards
     frontLeftMotor.setInverted(false);
+    rearLeftMotor.setInverted(false);
     frontRightMotor.setInverted(true);
+    rearRightMotor.setInverted(true);
 
   }
 
