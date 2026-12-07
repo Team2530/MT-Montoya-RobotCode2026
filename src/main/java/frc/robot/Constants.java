@@ -56,6 +56,7 @@ public final class Constants {
   public static final class Drive {
 
     public static final class CAN_IDs {
+      // TODO: SET CAN IDs
       public static final int FRONT_RIGHT = 2;
       public static final int REAR_RIGHT = 3;
       public static final int REAR_LEFT = 0;
