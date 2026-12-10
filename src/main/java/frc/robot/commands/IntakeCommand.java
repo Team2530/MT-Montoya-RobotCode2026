@@ -10,17 +10,23 @@ import frc.robot.Constants.XboxControllers;;
 public class IntakeCommand extends Command{
   /** Creates a new IntakeCommand. */
   private final Intake intake;
+  private boolean isIntaking;
 
 
-  public IntakeCommand(Intake intake) {
+  public IntakeCommand(Intake intake, boolean isIntaking) {
     this.intake = intake;
-
+    this.isIntaking = isIntaking; 
     addRequirements(this.intake);
   }
 
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
+    if (isIntaking) {
+        
+    } else {
+        
+    }
     intake.setSpeed(0.4);
   }
 

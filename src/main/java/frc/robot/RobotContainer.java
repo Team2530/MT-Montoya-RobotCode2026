@@ -59,8 +59,8 @@ public class RobotContainer {
   private void configureBindings() {
     // Set the default command for the drive train to a new instance of DriveCommand
     driveTrain.setDefaultCommand(new DriveCommand(driveTrain, driverXboxController));
-    operatorXboxController.a().whileTrue(new IntakeCommand(intake));
-
+    operatorXboxController.a().whileTrue(new IntakeCommand(intake, true));
+    operatorXboxController.b().whileTrue(new IntakeCommand(intake, false));
 
   
   }
