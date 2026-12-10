@@ -1,30 +1,68 @@
 package frc.robot.subsystems;
 
-import static edu.wpi.first.units.Units.*;
-
-import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.filter.Debouncer;
-import edu.wpi.first.math.filter.Debouncer.DebounceType;
-import edu.wpi.first.units.measure.AngularVelocity;
-import edu.wpi.first.units.measure.Dimensionless;
-import edu.wpi.first.units.measure.Time;
-import edu.wpi.first.wpilibj.Timer;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
-
-import com.ctre.phoenix6.configs.MotorOutputConfigs;
-import com.ctre.phoenix6.configs.Slot0Configs;
-import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import com.ctre.phoenix6.controls.VelocityTorqueCurrentFOC;
-import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.signals.InvertedValue;
-import com.revrobotics.PersistMode;
-import com.revrobotics.ResetMode;
-import com.revrobotics.spark.ClosedLoopSlot;
-import com.revrobotics.spark.SparkClosedLoopController;
-import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.SparkBase.ControlType;
+import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.config.SparkMaxConfig;
+import com.revrobotics.spark.config.SparkFlexConfig;
+import com.revrobotics.spark.SparkClosedLoopController; 
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
-//note: need one motor for intake, it is a vortex. :) -Eli
+import edu.wpi.first.units.measure.Distance; 
+import edu.wpi.first.units.measure.Angle; 
+import static edu.wpi.first.units.Units.Meters; 
+import static edu.wpi.first.units.Units.Rotations;
+
+import com.revrobotics.spark.SparkBase.ControlType;
+
+import com.revrobotics.ResetMode;
+import com.revrobotics.PersistMode;
+
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.Constants.IntakeConstants;
+
+public class Intake extends SubsystemBase {
+    private final SparkFlex m_intake;
+    
+
+
+    
+
+    public Intake() {
+        m_intake = new SparkFlex(
+        IntakeConstants.IntakeMotor.CAN_ID,
+        MotorType.kBrushless 
+        );
+        SparkFlexConfig IntakeConfig = new SparkFlexConfig();
+        IntakeConfig
+            .smartCurrentLimit(80)
+            .idleMode(IdleMode.kBrake);
+        
+        m_intake.configure(
+            IntakeConfig,
+            ResetMode.kResetSafeParameters,
+            PersistMode.kPersistParameters
+        );
+
+
+    }
+
+   @Override 
+   public void periodic() {
+       
+        SmartDashboard.putNumber(
+            "Intake/velocity",
+            m_intake.getEncoder().getVelocity()
+        );
+
+        SmartDashboard.putNumber(
+            "Intake/position",
+            m_intake.getEncoder().getPosition()
+        );
+   }
+
+
+   public void setSpeed(double speed) {
+        m_intake.set(speed);
+   }
+
+}

@@ -4,11 +4,12 @@
 
 package frc.robot;
 
+import frc.robot.commands.IntakeCommand;
 import frc.robot.Constants.*;
 import frc.robot.commands.DriveCommand;
 import frc.robot.commands.AutonomousDrive;
 import frc.robot.subsystems.DriveTrain;
-
+import frc.robot.subsystems.Intake;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
@@ -31,6 +32,7 @@ public class RobotContainer {
   public static final CommandXboxController operatorXboxController = new CommandXboxController(XboxControllers.operatorPort);
 
   public static final DriveTrain driveTrain = new DriveTrain();
+  public static final Intake intake = new Intake();
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
    */
@@ -57,6 +59,9 @@ public class RobotContainer {
   private void configureBindings() {
     // Set the default command for the drive train to a new instance of DriveCommand
     driveTrain.setDefaultCommand(new DriveCommand(driveTrain, driverXboxController));
+    operatorXboxController.a().whileTrue(new IntakeCommand(intake));
+
+
   
   }
   /**
