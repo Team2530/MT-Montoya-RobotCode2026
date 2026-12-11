@@ -1,77 +1,83 @@
 package frc.robot.subsystems;
 
-import static edu.wpi.first.units.Units.Meters;
-import static edu.wpi.first.units.Units.Rotations;
-
-import com.revrobotics.PersistMode;
-import com.revrobotics.ResetMode;
-import com.revrobotics.spark.SparkBase.ControlType;
-import com.revrobotics.spark.SparkClosedLoopController;
-import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.config.SparkMaxConfig;
+import com.revrobotics.spark.SparkBase;
+import com.revrobotics.spark.SparkClosedLoopController; 
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
-import com.revrobotics.spark.config.SparkFlexConfig;
+import edu.wpi.first.units.measure.Distance; 
+import edu.wpi.first.units.measure.Angle; 
+import static edu.wpi.first.units.Units.Meters; 
+import static edu.wpi.first.units.Units.Rotations;
+import static edu.wpi.first.units.Units.Degrees;
 
-import edu.wpi.first.units.measure.Angle;
-import edu.wpi.first.units.measure.Distance;
+
+import javax.sound.sampled.Control;
+
+import com.revrobotics.ResetMode;
+import com.ctre.phoenix6.controls.Follower;
+import com.revrobotics.PersistMode;
+
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ArmConstants;
-import yams.mechanisms.config.ArmConfig;
 
 public class Arm extends SubsystemBase {
-    private final SparkFlex m_front;
-    private final SparkClosedLoopController FrontMotorController; 
+    private final SparkMax m_frontArm;
+    private final SparkMax m_backArm;
+    private final SparkClosedLoopController ArmController; 
 
-    private final SparkFlex m_back;
-    private final SparkClosedLoopController BackMotorController;
 
-    private Distance targetAngle;
+    private Angle targetAngle;
 
     public Arm() {
-        m_front = new SparkFlex(
-        ArmConstants.FrontMotor.CAN_ID,
-        MotorType.kBrushless 
+        m_frontArm = new SparkMax(
+            ArmConstants.FrontMotor.CAN_ID,
+            MotorType.kBrushless 
         ); 
-        FrontMotorController = m_front.getClosedLoopController();
-        SparkFlexConfig FrontConfig = new SparkFlexConfig();
-        FrontConfig 
+
+        m_backArm = new SparkMax(
+            ArmConstants.BackMotor.CAN_ID, 
+            MotorType.kBrushless
+        );
+
+        ArmController = m_frontArm.getClosedLoopController();
+
+        SparkMaxConfig ArmConfig = new SparkMaxConfig();
+        ArmConfig 
             .closedLoop
                 .pid(ArmConstants.kP, ArmConstants.kI, ArmConstants.kD)
             .feedForward
                 .svag(ArmConstants.kS, ArmConstants.kV, ArmConstants.kA, ArmConstants.kG);
-        FrontConfig
+        ArmConfig
             .smartCurrentLimit(80)
             .idleMode(IdleMode.kBrake);
-        
-        m_front.configure(
-            FrontConfig,
-            ResetMode.kResetSafeParameters,
-            PersistMode.kPersistParameters
-        );
-        
-        
-        m_back = new SparkFlex(
-        ArmConstants.BackMotor.CAN_ID,
-        MotorType.kBrushless 
-        );
-        BackMotorController = m_back.getClosedLoopController();
-        SparkFlexConfig BackConfig = new SparkFlexConfig();
-        BackConfig 
+
+        SparkMaxConfig BackArmConfig = new SparkMaxConfig();
+        BackArmConfig 
             .closedLoop
                 .pid(ArmConstants.kP, ArmConstants.kI, ArmConstants.kD)
             .feedForward
                 .svag(ArmConstants.kS, ArmConstants.kV, ArmConstants.kA, ArmConstants.kG);
-        BackConfig
+        BackArmConfig
             .smartCurrentLimit(80)
-            .idleMode(IdleMode.kBrake);
-        
-        m_back.configure(
-            BackConfig,
+            .idleMode(IdleMode.kBrake)
+            .follow(m_frontArm, true);
+
+        m_frontArm.configure(
+            ArmConfig,
             ResetMode.kResetSafeParameters,
             PersistMode.kPersistParameters
         );
-        BackConfig.follow(m_front, ArmConstants.BackMotor.INVERTED);
+
+        m_backArm.configure(
+            BackArmConfig,
+            ResetMode.kResetSafeParameters,
+            PersistMode.kPersistParameters
+        );
+
     }
 
    @Override 
@@ -80,12 +86,12 @@ public class Arm extends SubsystemBase {
 
         Angle setPosition = 
             Rotations.of(
-                targetAngle.in(Meters)
+                targetAngle.in(Degrees)
             );
         
-        BackMotorController.setSetpoint(
+        ArmController.setSetpoint(
             setPosition.in(Rotations),
-            ControlType.kPosition
+            SparkBase.ControlType.kPosition
         );
 
 
@@ -97,18 +103,18 @@ public class Arm extends SubsystemBase {
 
         SmartDashboard.putNumber(
             "Arm/velocity",
-            m_front.getEncoder().getVelocity()
+            m_frontArm.getEncoder().getVelocity()
         );
 
         SmartDashboard.putNumber(
             "Arm/position",
-            m_front.getEncoder().getPosition()
+            m_frontArm.getEncoder().getPosition()
         );
    }
 
 
-   public void setTargetAngle(double height) {
-        targetAngle = Meters.of(height);
+   public void setTargetAngle(double degrees) {
+        targetAngle = Degrees.of(degrees);
    }
 
 }

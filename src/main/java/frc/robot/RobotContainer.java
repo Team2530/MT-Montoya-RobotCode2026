@@ -10,12 +10,16 @@ import frc.robot.commands.DriveCommand;
 import frc.robot.commands.AutonomousDrive;
 import frc.robot.subsystems.DriveTrain;
 import frc.robot.subsystems.Intake;
+import frc.robot.subsystems.Arm;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+
+import static edu.wpi.first.units.Units.Degrees;
+import edu.wpi.first.units.measure.Angle;
 
 /**
  * This class is where the bulk of the robot should be declared. Since
@@ -33,6 +37,7 @@ public class RobotContainer {
 
   public static final DriveTrain driveTrain = new DriveTrain();
   public static final Intake intake = new Intake();
+  public static final Arm arm = new Arm();
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
    */
@@ -59,10 +64,37 @@ public class RobotContainer {
   private void configureBindings() {
     // Set the default command for the drive train to a new instance of DriveCommand
     driveTrain.setDefaultCommand(new DriveCommand(driveTrain, driverXboxController));
-    operatorXboxController.leftTrigger().whileTrue(new IntakeCommand(intake, true));
-    operatorXboxController.rightTrigger().whileTrue(new IntakeCommand(intake, false));
+    
+    operatorXboxController.leftTrigger()
+      .whileTrue(
+        new IntakeCommand(intake, true)
+      );
 
-  
+    operatorXboxController.rightTrigger()
+      .whileTrue(
+        new IntakeCommand(intake, false)
+      );
+
+    operatorXboxController.a()
+      .onTrue(
+        new InstantCommand(() -> {
+            arm.setTargetAngle(0);
+        })
+      );
+
+    operatorXboxController.b()
+      .onTrue(
+        new InstantCommand(() -> {
+            arm.setTargetAngle(45);
+        })
+      );
+
+    operatorXboxController.x()
+      .onTrue(
+        new InstantCommand(() -> {
+            arm.setTargetAngle(90);
+        })
+      );
   }
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
