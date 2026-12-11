@@ -4,6 +4,8 @@
 
 package frc.robot;
 
+import com.revrobotics.spark.config.SparkBaseConfig;
+
 //import com.ctre.phoenix.motorcontrol.TalonFXControlMode;
 
 
@@ -18,7 +20,7 @@ public final class Constants {
   }
   public static final class ArmConstants {
 
-    public static class ArmMotor {
+    public static class FrontMotor {
       public static final int CAN_ID = 9; //TODO: CAN_ID is placeholder for now 
       public static final boolean INVERTED = false; 
     } //TODO: Below is only placeholder - Eli
@@ -30,7 +32,10 @@ public final class Constants {
     public static final double kV = 0;
     public static final double kA = 0;
     public static final double kG = 0;
-    
+    public static class BackMotor {
+       public static final int CAN_ID = 9; //TODO: CAN_ID is placeholder for now 
+       public static final boolean INVERTED = true; 
+    }   
 
   }
  public static final class IntakeConstants {

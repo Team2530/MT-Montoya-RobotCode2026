@@ -23,11 +23,11 @@ public class IntakeCommand extends Command{
   @Override
   public void initialize() {
     if (isIntaking) {
-        
+        intake.setSpeed(0.4);
     } else {
-        
+        intake.setSpeed(-0.4);
     }
-    intake.setSpeed(0.4);
+
   }
 
   // Called every time the scheduler runs while the command is scheduled.
