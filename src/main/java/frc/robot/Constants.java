@@ -33,7 +33,7 @@ public final class Constants {
     public static final double kA = 0;
     public static final double kG = 0;
     public static class BackMotor {
-       public static final int CAN_ID = 9; //TODO: CAN_ID is placeholder for now 
+       public static final int CAN_ID = 10; //TODO: CAN_ID is placeholder for now 
        public static final boolean INVERTED = true; 
     }   
 
