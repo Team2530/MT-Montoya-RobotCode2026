@@ -21,7 +21,7 @@ public final class Constants {
   public static final class ArmConstants {
 
     public static class FrontMotor {
-      public static final int CAN_ID = 9; //TODO: CAN_ID is placeholder for now 
+      public static final int CAN_ID = 8; //TODO: CAN_ID is placeholder for now 
       public static final boolean INVERTED = false; 
     } //TODO: Below is only placeholder - Eli
     public static final double kP = 0;
@@ -41,7 +41,7 @@ public final class Constants {
  public static final class IntakeConstants {
 
     public static class IntakeMotor {
-      public static final int CAN_ID = 9; //TODO: CAN_ID is placeholder for now 
+      public static final int CAN_ID = 10; //TODO: CAN_ID is placeholder for now 
       public static final boolean INVERTED = false; 
     } //TODO: Below is only placeholder - Eli
     public static final double kP = 0;
@@ -57,10 +57,10 @@ public final class Constants {
 
     public static final class CAN_IDs {
       // TODO: SET CAN IDs
-      public static final int FRONT_RIGHT = 2;
+      public static final int FRONT_RIGHT = 4;
       public static final int REAR_RIGHT = 3;
-      public static final int REAR_LEFT = 0;
-      public static final int FRONT_LEFT = 1;
+      public static final int REAR_LEFT = 1;
+      public static final int FRONT_LEFT = 2;
     }
 
     public static final double MAX_SPEED = 0.65;
