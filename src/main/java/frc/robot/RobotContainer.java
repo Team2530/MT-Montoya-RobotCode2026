@@ -65,12 +65,12 @@ public class RobotContainer {
     // Set the default command for the drive train to a new instance of DriveCommand
     driveTrain.setDefaultCommand(new DriveCommand(driveTrain, driverXboxController));
     
-    operatorXboxController.leftTrigger()
+    operatorXboxController.leftTrigger(0.3)
       .whileTrue(
         new IntakeCommand(intake, true)
       );
 
-    operatorXboxController.rightTrigger()
+    operatorXboxController.rightTrigger(0.3)
       .whileTrue(
         new IntakeCommand(intake, false)
       );
@@ -85,14 +85,7 @@ public class RobotContainer {
     operatorXboxController.b()
       .onTrue(
         new InstantCommand(() -> {
-            arm.setTargetAngle(45);
-        })
-      );
-
-    operatorXboxController.x()
-      .onTrue(
-        new InstantCommand(() -> {
-            arm.setTargetAngle(90);
+            arm.setTargetAngle(180);
         })
       );
   }
