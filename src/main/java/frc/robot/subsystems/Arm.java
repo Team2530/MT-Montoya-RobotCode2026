@@ -10,6 +10,7 @@ import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.Angle; 
 import static edu.wpi.first.units.Units.Meters; 
 import static edu.wpi.first.units.Units.Rotations;
+import static edu.wpi.first.units.Units.Degree;
 import static edu.wpi.first.units.Units.Degrees;
 
 
@@ -30,7 +31,7 @@ public class Arm extends SubsystemBase {
     private final SparkClosedLoopController ArmController; 
 
 
-    private Angle targetAngle;
+    private Angle targetAngle = Degrees.of(0);
 
     public Arm() {
         m_frontArm = new SparkMax(
